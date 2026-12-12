@@ -1,73 +1,41 @@
-# React + TypeScript + Vite
+# Sembrando Bits
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The web dashboard of an IoT system that monitors soil and air conditions on rural farms. It was co-created with rural women to support sustainable agriculture and turn sensor data into everyday farming decisions.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Live sensor data**: cards for temperature, humidity, pH, nitrogen, potassium and electrical conductivity, reported by field sensors
+- **Historical charts**: how each variable changes over time
+- **Soil analysis**: each reading compared against the ideal range, with a plain-language assessment
+- **Crop recommendations**: how well current soil conditions fit each crop, with season, growth time and expected yield
+- **Sensor management**: add, edit and delete sensors and assign them to fields
+- **API tester**: a built-in panel to check the backend endpoints
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+React 19 · TypeScript · Vite · Tailwind CSS · Radix UI / shadcn-style components · Recharts · Lucide icons
 
-## Expanding the ESLint configuration
+## Backend
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+This repository is the frontend only. It talks to a Flask API at `http://127.0.0.1:5000` that stores sensors, fields and measurements. Its endpoints include:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Route | What it does |
+|---|---|
+| `GET /listar_sensores_campos` | Sensors and the fields they belong to |
+| `GET /medidas` | Sensor measurements |
+| `POST /agregar_sensor` | Add a sensor |
+| `PUT /editar_sensor/:id` | Edit a sensor |
+| `DELETE /eliminar_sensor/:id` | Delete a sensor |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Running Locally
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Start the Flask API first so the dashboard has data to show.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Author
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+**Deniss Diaz** · [GitHub](https://github.com/DFDev3) · [LinkedIn](https://www.linkedin.com/in/deniss-diaz)
